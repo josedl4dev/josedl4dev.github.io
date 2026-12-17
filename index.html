@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JDL4 Dev · Apps and watch faces for Amazfit watches</title>
+<meta name="description" content="Free apps and watch faces for Amazfit / Zepp OS watches. One developer, no ads, no tracking.">
+<meta property="og:title" content="JDL4 Dev · Apps and watch faces for Amazfit watches">
+<meta property="og:description" content="Free apps and watch faces for Amazfit / Zepp OS watches. One developer, no ads, no tracking.">
+<meta property="og:image" content="https://josedl4dev.github.io/img/og.jpg">
+<meta property="og:url" content="https://josedl4dev.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png">
+<style>
+  :root { --bg:#0e1116; --card:#171b22; --card2:#1e232c; --ink:#eef0f3; --muted:#9aa3b2; --accent:#ffc440; --accent-ink:#14110a; --line:#272d38; --ok:#7bd88f; --soon:#ffc440; --dev:#8fb4ff; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color:var(--accent); }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 20px; }
+  nav { display:flex; align-items:center; gap:12px; padding:18px 0; }
+  nav img { width:44px; height:44px; border-radius:50%; }
+  nav .brand { font-weight:800; font-size:20px; letter-spacing:.02em; }
+  nav .sp { flex:1; }
+  select { font:inherit; font-size:14px; padding:6px 10px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--ink); }
+  .btn { display:inline-flex; align-items:center; gap:8px; background:var(--accent); color:var(--accent-ink); font-weight:700; text-decoration:none; padding:10px 18px; border-radius:999px; white-space:nowrap; }
+  .btn.ghost { background:transparent; color:var(--ink); border:1px solid var(--line); }
+  .hero { display:grid; grid-template-columns: 1.1fr 1fr; gap:32px; align-items:center; padding:36px 0 28px; }
+  .hero h1 { font-size:clamp(34px, 5vw, 56px); line-height:1.05; margin:0 0 14px; letter-spacing:-.01em; }
+  .hero p { color:var(--muted); font-size:18px; margin:0 0 22px; max-width:34em; }
+  .hero .pill { display:inline-block; background:var(--accent); color:var(--accent-ink); font-weight:800; font-size:13px; padding:3px 10px; border-radius:999px; margin-bottom:14px; letter-spacing:.06em; }
+  .hero .actions { display:flex; gap:12px; flex-wrap:wrap; }
+  .hero .heroimg { width:100%; height:auto; }
+  .watches { color:var(--muted); font-size:14px; margin-top:18px; }
+  h2 { font-size:28px; margin:48px 0 6px; }
+  .lead { color:var(--muted); margin:0 0 20px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:18px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:18px; overflow:hidden; display:flex; flex-direction:column; }
+  .card > img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:#0b0d11; }
+  .card .body { padding:16px 18px 18px; display:flex; flex-direction:column; gap:8px; flex:1; }
+  .card .head { display:flex; align-items:center; gap:10px; }
+  .card .head img { width:36px; height:36px; border-radius:10px; }
+  .card h3 { margin:0; font-size:20px; }
+  .card p { margin:0; color:var(--muted); font-size:15px; }
+  .card .links { margin-top:auto; padding-top:6px; display:flex; gap:14px; flex-wrap:wrap; font-size:15px; font-weight:600; }
+  .status { font-size:12px; font-weight:700; padding:2px 9px; border-radius:999px; margin-left:auto; white-space:nowrap; border:1px solid currentColor; }
+  .status.ok { color:var(--ok); } .status.soon { color:var(--soon); } .status.dev { color:var(--dev); }
+  .icons { display:flex; gap:8px; flex-wrap:wrap; }
+  .icons img { width:40px; height:40px; border-radius:50%; }
+  .support { margin:56px 0 24px; background:linear-gradient(135deg, #2a2210, #171b22 60%); border:1px solid #3a3018; border-radius:22px; padding:28px; display:grid; grid-template-columns: 1fr auto; gap:20px; align-items:center; }
+  .support h2 { margin:0 0 6px; }
+  .support p { margin:0; color:var(--muted); }
+  .values { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; margin-top:10px; }
+  .values div { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px 16px; }
+  .values b { display:block; margin-bottom:2px; }
+  .values span { color:var(--muted); font-size:15px; }
+  footer { color:var(--muted); font-size:14px; padding:28px 0 40px; border-top:1px solid var(--line); margin-top:40px; display:flex; gap:16px; flex-wrap:wrap; }
+  footer .sp { flex:1; }
+  @media (max-width: 760px) {
+    .hero { grid-template-columns:1fr; padding-top:12px; }
+    .support { grid-template-columns:1fr; }
+    .values { grid-template-columns:1fr; }
+    nav .btn span { display:none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <img src="img/avatar.png" alt="JDL4 Dev">
+    <span class="brand">JDL4 Dev</span>
+    <span class="sp"></span>
+    <select id="lang" aria-label="Language">
+      <option value="en">English</option><option value="es">Español</option><option value="fr">Français</option>
+      <option value="pt">Português</option><option value="it">Italiano</option><option value="de">Deutsch</option>
+    </select>
+    <a class="btn" href="https://ko-fi.com/josedl4dev" target="_blank" rel="noopener">☕ <span data-t="kofiShort"></span></a>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <span class="pill">AMAZFIT · ZEPP OS</span>
+      <h1 data-t="heroH"></h1>
+      <p data-t="heroP"></p>
+      <div class="actions">
+        <a class="btn" href="#apps" data-t="seeApps"></a>
+        <a class="btn ghost" href="https://ko-fi.com/josedl4dev" target="_blank" rel="noopener" data-t="kofi"></a>
+      </div>
+      <div class="watches" data-t="tested"></div>
+    </div>
+    <img class="heroimg" src="img/hero.png" alt="" width="900" height="675">
+  </section>
+
+  <div class="values">
+    <div><b data-t="v1h"></b><span data-t="v1"></span></div>
+    <div><b data-t="v2h"></b><span data-t="v2"></span></div>
+    <div><b data-t="v3h"></b><span data-t="v3"></span></div>
+  </div>
+
+  <h2 id="apps" data-t="appsH"></h2>
+  <p class="lead" data-t="appsLead"></p>
+  <div class="grid">
+    <article class="card">
+      <img src="img/04-wristwallet.jpg" alt="" loading="lazy">
+      <div class="body">
+        <div class="head"><img src="img/wristwallet.png" alt=""><h3>WristWallet</h3><span class="status ok" data-t="stStore"></span></div>
+        <p data-t="wwP"></p>
+        <div class="links"><a href="/wristwallet/" data-t="getPhone"></a></div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="img/03-voxwrist.jpg" alt="" loading="lazy">
+      <div class="body">
+        <div class="head"><img src="img/voxwrist.png" alt=""><h3>VoxWrist</h3><span class="status soon" data-t="stSoon"></span></div>
+        <p data-t="vxP"></p>
+        <div class="links"><a href="/voxwrist/" data-t="getPhone"></a></div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="img/01-watch-faces.jpg" alt="" loading="lazy">
+      <div class="body">
+        <div class="head"><h3 data-t="wfH"></h3><span class="status soon" data-t="stSoon"></span></div>
+        <p data-t="wfP"></p>
+      </div>
+    </article>
+    <article class="card">
+      <img src="img/02-dex.jpg" alt="" loading="lazy">
+      <div class="body">
+        <div class="head"><div class="icons"><img src="img/dinodex.png" alt="DinoDex"><img src="img/faunadex.png" alt="FaunaDex"><img src="img/birddex.png" alt="BirdDex"></div><span class="status dev" data-t="stDev"></span></div>
+        <h3>DinoDex · FaunaDex · BirdDex</h3>
+        <p data-t="dexP"></p>
+      </div>
+    </article>
+    <article class="card">
+      <img src="img/05-more-apps.jpg" alt="" loading="lazy">
+      <div class="body">
+        <div class="head"><h3 data-t="moreH"></h3><span class="status dev" data-t="stDev"></span></div>
+        <p data-t="moreP"></p>
+      </div>
+    </article>
+  </div>
+
+  <section class="support" id="support">
+    <div>
+      <h2 data-t="supH"></h2>
+      <p data-t="supP"></p>
+    </div>
+    <a class="btn" href="https://ko-fi.com/josedl4dev" target="_blank" rel="noopener">☕ <span data-t="kofi"></span></a>
+  </section>
+
+  <footer>
+    <span>© 2026 JDL4 Dev</span>
+    <span class="sp"></span>
+    <a href="https://ko-fi.com/josedl4dev" target="_blank" rel="noopener">Ko-fi</a>
+    <a href="https://github.com/josedl4dev" target="_blank" rel="noopener">GitHub</a>
+    <span data-t="legal"></span>
+  </footer>
+</div>
+
+<script>
+const T = {
+  en: {
+    kofiShort: "Support", kofi: "Buy me a coffee", seeApps: "See the apps",
+    heroH: "Apps and watch faces for your Amazfit",
+    heroP: "I build free apps and watch faces for Amazfit / Zepp OS watches in my free time: useful tools, pocket encyclopedias and faces for square and round screens.",
+    tested: "Tested on my own Amazfit Balance, Active 2 Square and Bip Max.",
+    v1h: "Free", v1: "Every app and watch face is free to download.",
+    v2h: "No ads, no tracking", v2: "Your data stays on your phone and your watch.",
+    v3h: "One developer", v3: "Made and maintained by one person who uses them every day.",
+    appsH: "Apps", appsLead: "What I have built so far for Zepp OS.",
+    stStore: "In the Zepp store", stSoon: "Coming soon", stDev: "In development",
+    getPhone: "Phone app and install guide →",
+    wwP: "Loyalty cards, tickets, barcodes and QR codes on your watch, sent from a free Android app. Works without the phone nearby.",
+    vxP: "Listen to WhatsApp voice notes on your watch and reply with your voice, with a free Android helper app. Not affiliated with WhatsApp.",
+    wfH: "Watch faces",
+    wfP: "Faces written in code for square and round Amazfit watches: TEMPO, GRIDLINE, QUADRANT, ORBIT and more, with always-on display.",
+    dexP: "Pocket encyclopedias for your wrist: prehistoric animals on a timeline, wildlife and its conservation status, and birds with their songs.",
+    moreH: "More watch apps",
+    moreP: "PictoVoice (pictogram boards that speak), LactaLog (feeding and pumping log), CaffeineDose (caffeine and sleep) and CoachBoard (game clock for coaches).",
+    supH: "Like what I make?",
+    supP: "Everything here is free. If an app makes your day easier, a coffee helps me keep them updated and bring them to more watches. Thank you!",
+    legal: "Independent developer, not affiliated with Zepp or Amazfit."
+  },
+  es: {
+    kofiShort: "Apoyar", kofi: "Invítame a un café", seeApps: "Ver las apps",
+    heroH: "Apps y esferas para tu Amazfit",
+    heroP: "Hago apps y esferas gratis para relojes Amazfit / Zepp OS en mi tiempo libre: herramientas útiles, enciclopedias de bolsillo y esferas para pantallas cuadradas y redondas.",
+    tested: "Probadas en mis propios Amazfit Balance, Active 2 Square y Bip Max.",
+    v1h: "Gratis", v1: "Todas las apps y esferas se descargan gratis.",
+    v2h: "Sin anuncios ni rastreo", v2: "Tus datos se quedan en tu móvil y tu reloj.",
+    v3h: "Un desarrollador", v3: "Las hace y mantiene una persona que las usa a diario.",
+    appsH: "Apps", appsLead: "Lo que he hecho hasta ahora para Zepp OS.",
+    stStore: "En la tienda Zepp", stSoon: "Muy pronto", stDev: "En desarrollo",
+    getPhone: "App del móvil y guía de instalación →",
+    wwP: "Tarjetas de fidelización, entradas, códigos de barras y QR en tu reloj, enviados desde una app Android gratuita. Funciona sin el móvil cerca.",
+    vxP: "Escucha las notas de voz de WhatsApp en el reloj y responde con tu voz, con una app Android gratuita. Sin relación con WhatsApp.",
+    wfH: "Esferas",
+    wfP: "Esferas escritas en código para relojes Amazfit cuadrados y redondos: TEMPO, GRIDLINE, QUADRANT, ORBIT y más, con pantalla siempre activa.",
+    dexP: "Enciclopedias de bolsillo para la muñeca: animales prehistóricos en una línea de tiempo, fauna y su estado de conservación, y aves con sus cantos.",
+    moreH: "Más apps para el reloj",
+    moreP: "PictoVoice (tableros de pictogramas que hablan), LactaLog (registro de tomas y extracciones), CaffeineDose (cafeína y sueño) y CoachBoard (reloj de partido para entrenadores).",
+    supH: "¿Te gusta lo que hago?",
+    supP: "Todo es gratis. Si una app te hace el día más fácil, un café me ayuda a mantenerlas al día y llevarlas a más relojes. ¡Gracias!",
+    legal: "Desarrollador independiente, sin relación con Zepp ni Amazfit."
+  },
+  fr: {
+    kofiShort: "Soutenir", kofi: "Offrez-moi un café", seeApps: "Voir les apps",
+    heroH: "Apps et cadrans pour votre Amazfit",
+    heroP: "Je crée des apps et des cadrans gratuits pour les montres Amazfit / Zepp OS pendant mon temps libre : outils pratiques, encyclopédies de poche et cadrans pour écrans carrés et ronds.",
+    tested: "Testés sur mes propres Amazfit Balance, Active 2 Square et Bip Max.",
+    v1h: "Gratuit", v1: "Toutes les apps et tous les cadrans sont gratuits.",
+    v2h: "Ni pub ni pistage", v2: "Vos données restent sur votre téléphone et votre montre.",
+    v3h: "Un seul développeur", v3: "Créés et maintenus par une personne qui les utilise chaque jour.",
+    appsH: "Apps", appsLead: "Ce que j'ai créé jusqu'ici pour Zepp OS.",
+    stStore: "Dans le store Zepp", stSoon: "Bientôt", stDev: "En développement",
+    getPhone: "App mobile et guide d'installation →",
+    wwP: "Cartes de fidélité, billets, codes-barres et QR codes sur votre montre, envoyés depuis une app Android gratuite. Fonctionne sans le téléphone à proximité.",
+    vxP: "Écoutez les messages vocaux WhatsApp sur votre montre et répondez de vive voix, avec une app Android gratuite. Sans lien avec WhatsApp.",
+    wfH: "Cadrans",
+    wfP: "Cadrans écrits en code pour montres Amazfit carrées et rondes : TEMPO, GRIDLINE, QUADRANT, ORBIT et d'autres, avec affichage permanent.",
+    dexP: "Encyclopédies de poche pour le poignet : animaux préhistoriques sur une frise, faune et son statut de conservation, et oiseaux avec leurs chants.",
+    moreH: "Autres apps pour la montre",
+    moreP: "PictoVoice (tableaux de pictogrammes qui parlent), LactaLog (suivi des tétées et tire-lait), CaffeineDose (caféine et sommeil) et CoachBoard (chrono de match pour entraîneurs).",
+    supH: "Vous aimez ce que je fais ?",
+    supP: "Tout est gratuit. Si une app vous simplifie la vie, un café m'aide à les maintenir et à les porter sur plus de montres. Merci !",
+    legal: "Développeur indépendant, sans lien avec Zepp ni Amazfit."
+  },
+  pt: {
+    kofiShort: "Apoiar", kofi: "Paga-me um café", seeApps: "Ver as apps",
+    heroH: "Apps e mostradores para o seu Amazfit",
+    heroP: "Faço apps e mostradores gratuitos para relógios Amazfit / Zepp OS nos meus tempos livres: ferramentas úteis, enciclopédias de bolso e mostradores para ecrãs quadrados e redondos.",
+    tested: "Testados nos meus próprios Amazfit Balance, Active 2 Square e Bip Max.",
+    v1h: "Grátis", v1: "Todas as apps e mostradores são gratuitos.",
+    v2h: "Sem anúncios nem rastreio", v2: "Os seus dados ficam no telemóvel e no relógio.",
+    v3h: "Um programador", v3: "Feitas e mantidas por uma pessoa que as usa todos os dias.",
+    appsH: "Apps", appsLead: "O que fiz até agora para Zepp OS.",
+    stStore: "Na loja Zepp", stSoon: "Em breve", stDev: "Em desenvolvimento",
+    getPhone: "App do telemóvel e guia de instalação →",
+    wwP: "Cartões de fidelização, bilhetes, códigos de barras e QR no relógio, enviados a partir de uma app Android gratuita. Funciona sem o telemóvel por perto.",
+    vxP: "Ouça as mensagens de voz do WhatsApp no relógio e responda com a sua voz, com uma app Android gratuita. Sem ligação ao WhatsApp.",
+    wfH: "Mostradores",
+    wfP: "Mostradores escritos em código para relógios Amazfit quadrados e redondos: TEMPO, GRIDLINE, QUADRANT, ORBIT e mais, com ecrã sempre ligado.",
+    dexP: "Enciclopédias de bolso para o pulso: animais pré-históricos numa linha do tempo, fauna e o seu estado de conservação, e aves com os seus cantos.",
+    moreH: "Mais apps para o relógio",
+    moreP: "PictoVoice (quadros de pictogramas que falam), LactaLog (registo de mamadas e extrações), CaffeineDose (cafeína e sono) e CoachBoard (relógio de jogo para treinadores).",
+    supH: "Gosta do que faço?",
+    supP: "Tudo é gratuito. Se uma app lhe facilita o dia, um café ajuda-me a mantê-las atualizadas e a levá-las a mais relógios. Obrigado!",
+    legal: "Programador independente, sem ligação à Zepp nem à Amazfit."
+  },
+  it: {
+    kofiShort: "Sostieni", kofi: "Offrimi un caffè", seeApps: "Vedi le app",
+    heroH: "App e quadranti per il tuo Amazfit",
+    heroP: "Creo app e quadranti gratuiti per orologi Amazfit / Zepp OS nel tempo libero: strumenti utili, enciclopedie tascabili e quadranti per schermi quadrati e rotondi.",
+    tested: "Provati sui miei Amazfit Balance, Active 2 Square e Bip Max.",
+    v1h: "Gratis", v1: "Tutte le app e i quadranti sono gratuiti.",
+    v2h: "Niente pubblicità né tracciamento", v2: "I tuoi dati restano sul telefono e sull'orologio.",
+    v3h: "Un solo sviluppatore", v3: "Create e curate da una persona che le usa ogni giorno.",
+    appsH: "App", appsLead: "Quello che ho creato finora per Zepp OS.",
+    stStore: "Nello store Zepp", stSoon: "In arrivo", stDev: "In sviluppo",
+    getPhone: "App per il telefono e guida →",
+    wwP: "Carte fedeltà, biglietti, codici a barre e QR sull'orologio, inviati da un'app Android gratuita. Funziona anche senza il telefono vicino.",
+    vxP: "Ascolta i vocali di WhatsApp sull'orologio e rispondi con la tua voce, con un'app Android gratuita. Non affiliata a WhatsApp.",
+    wfH: "Quadranti",
+    wfP: "Quadranti scritti in codice per orologi Amazfit quadrati e rotondi: TEMPO, GRIDLINE, QUADRANT, ORBIT e altri, con display sempre attivo.",
+    dexP: "Enciclopedie tascabili da polso: animali preistorici su una linea del tempo, fauna e stato di conservazione, e uccelli con i loro canti.",
+    moreH: "Altre app per l'orologio",
+    moreP: "PictoVoice (tabelle di pittogrammi che parlano), LactaLog (registro di poppate e tiralatte), CaffeineDose (caffeina e sonno) e CoachBoard (cronometro di gara per allenatori).",
+    supH: "Ti piace quello che faccio?",
+    supP: "È tutto gratis. Se un'app ti semplifica la giornata, un caffè mi aiuta a tenerle aggiornate e portarle su più orologi. Grazie!",
+    legal: "Sviluppatore indipendente, non affiliato a Zepp o Amazfit."
+  },
+  de: {
+    kofiShort: "Unterstützen", kofi: "Spendier mir einen Kaffee", seeApps: "Apps ansehen",
+    heroH: "Apps und Zifferblätter für deine Amazfit",
+    heroP: "In meiner Freizeit baue ich kostenlose Apps und Zifferblätter für Amazfit / Zepp OS-Uhren: nützliche Werkzeuge, Taschenlexika und Zifferblätter für eckige und runde Displays.",
+    tested: "Getestet auf meinen eigenen Amazfit Balance, Active 2 Square und Bip Max.",
+    v1h: "Kostenlos", v1: "Alle Apps und Zifferblätter sind gratis.",
+    v2h: "Keine Werbung, kein Tracking", v2: "Deine Daten bleiben auf Handy und Uhr.",
+    v3h: "Ein Entwickler", v3: "Gebaut und gepflegt von einer Person, die sie täglich nutzt.",
+    appsH: "Apps", appsLead: "Was ich bisher für Zepp OS gebaut habe.",
+    stStore: "Im Zepp Store", stSoon: "Bald verfügbar", stDev: "In Entwicklung",
+    getPhone: "Handy-App und Anleitung →",
+    wwP: "Kundenkarten, Tickets, Barcodes und QR-Codes auf der Uhr, gesendet von einer kostenlosen Android-App. Funktioniert auch ohne Handy in der Nähe.",
+    vxP: "Hör WhatsApp-Sprachnachrichten auf der Uhr und antworte mit deiner Stimme, mit einer kostenlosen Android-App. Nicht mit WhatsApp verbunden.",
+    wfH: "Zifferblätter",
+    wfP: "In Code geschriebene Zifferblätter für eckige und runde Amazfit-Uhren: TEMPO, GRIDLINE, QUADRANT, ORBIT und mehr, mit Always-on-Display.",
+    dexP: "Taschenlexika fürs Handgelenk: Urzeittiere auf einer Zeitleiste, Wildtiere mit Schutzstatus und Vögel mit ihrem Gesang.",
+    moreH: "Weitere Uhren-Apps",
+    moreP: "PictoVoice (sprechende Piktogrammtafeln), LactaLog (Still- und Abpumpprotokoll), CaffeineDose (Koffein und Schlaf) und CoachBoard (Spieluhr für Trainer).",
+    supH: "Gefällt dir, was ich mache?",
+    supP: "Alles ist kostenlos. Wenn dir eine App den Tag erleichtert, hilft mir ein Kaffee, sie aktuell zu halten und auf mehr Uhren zu bringen. Danke!",
+    legal: "Unabhängiger Entwickler, nicht mit Zepp oder Amazfit verbunden."
+  }
+};
+const sel = document.getElementById('lang');
+function apply(l) {
+  const t = T[l] || T.en;
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-t]').forEach(e => { e.textContent = t[e.dataset.t] ?? T.en[e.dataset.t]; });
+  sel.value = l;
+}
+const q = new URLSearchParams(location.search).get('lang');
+const nav = (navigator.language || 'en').slice(0, 2);
+let lang = q || localStorage.getItem('lang') || nav;
+if (!T[lang]) lang = 'en';
+apply(lang);
+sel.addEventListener('change', () => { localStorage.setItem('lang', sel.value); apply(sel.value); });
+</script>
+</body>
+</html>
