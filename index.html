@@ -48,6 +48,7 @@
   .icons { display:flex; gap:8px; flex-wrap:wrap; }
   .icons img { width:40px; height:40px; border-radius:50%; }
   .support { margin:56px 0 24px; background:linear-gradient(135deg, #2a2210, #171b22 60%); border:1px solid #3a3018; border-radius:22px; padding:28px; display:grid; grid-template-columns: 1fr auto; gap:20px; align-items:center; }
+  #channel { background:linear-gradient(135deg, #10232e, #171b22 60%); border-color:#1d3a48; margin-bottom:0; }
   .support h2 { margin:0 0 6px; }
   .support p { margin:0; color:var(--muted); }
   .values { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; margin-top:10px; }
@@ -85,6 +86,7 @@
       <div class="actions">
         <a class="btn" href="#apps" data-t="seeApps"></a>
         <a class="btn ghost" href="https://ko-fi.com/josedl4dev" target="_blank" rel="noopener" data-t="kofi"></a>
+        <a class="btn ghost" href="https://t.me/jdl4dev" target="_blank" rel="noopener" data-t="tg"></a>
       </div>
       <div class="watches" data-t="tested"></div>
     </div>
@@ -140,6 +142,14 @@
     </article>
   </div>
 
+  <section class="support" id="channel">
+    <div>
+      <h2 data-t="tgH"></h2>
+      <p data-t="tgP"></p>
+    </div>
+    <a class="btn ghost" href="https://t.me/jdl4dev" target="_blank" rel="noopener">✈ @jdl4dev</a>
+  </section>
+
   <section class="support" id="support">
     <div>
       <h2 data-t="supH"></h2>
@@ -152,6 +162,7 @@
     <span>© 2026 JDL4 Dev</span>
     <span class="sp"></span>
     <a href="https://ko-fi.com/josedl4dev" target="_blank" rel="noopener">Ko-fi</a>
+    <a href="https://t.me/jdl4dev" target="_blank" rel="noopener">Telegram</a>
     <a href="https://github.com/josedl4dev" target="_blank" rel="noopener">GitHub</a>
     <span data-t="legal"></span>
   </footer>
@@ -160,6 +171,7 @@
 <script>
 const T = {
   en: {
+    tg: "Telegram channel", tgH: "New watch faces and apps first", tgP: "Follow the Telegram channel for new watch faces and Zepp OS apps, test builds and updates as soon as they are ready.",
     kofiShort: "Support", kofi: "Buy me a coffee", seeApps: "See the apps",
     heroH: "Apps and watch faces for your Amazfit",
     heroP: "I build free apps and watch faces for Amazfit / Zepp OS watches in my free time: useful tools, pocket encyclopedias and faces for square and round screens.",
@@ -182,6 +194,7 @@ const T = {
     legal: "Independent developer, not affiliated with Zepp or Amazfit."
   },
   es: {
+    tg: "Canal de Telegram", tgH: "Esferas y apps nuevas, antes que nadie", tgP: "Sigue el canal de Telegram para ver las esferas y apps de Zepp OS nuevas, versiones de prueba y novedades en cuanto estén listas.",
     kofiShort: "Apoyar", kofi: "Invítame a un café", seeApps: "Ver las apps",
     heroH: "Apps y esferas para tu Amazfit",
     heroP: "Hago apps y esferas gratis para relojes Amazfit / Zepp OS en mi tiempo libre: herramientas útiles, enciclopedias de bolsillo y esferas para pantallas cuadradas y redondas.",
@@ -204,6 +217,7 @@ const T = {
     legal: "Desarrollador independiente, sin relación con Zepp ni Amazfit."
   },
   fr: {
+    tg: "Chaîne Telegram", tgH: "Nouveaux cadrans et apps en premier", tgP: "Suivez la chaîne Telegram pour les nouveaux cadrans et apps Zepp OS, les versions de test et les nouveautés dès qu’elles sont prêtes.",
     kofiShort: "Soutenir", kofi: "Offrez-moi un café", seeApps: "Voir les apps",
     heroH: "Apps et cadrans pour votre Amazfit",
     heroP: "Je crée des apps et des cadrans gratuits pour les montres Amazfit / Zepp OS pendant mon temps libre : outils pratiques, encyclopédies de poche et cadrans pour écrans carrés et ronds.",
@@ -226,6 +240,7 @@ const T = {
     legal: "Développeur indépendant, sans lien avec Zepp ni Amazfit."
   },
   pt: {
+    tg: "Canal do Telegram", tgH: "Mostradores e apps novos em primeira mão", tgP: "Siga o canal do Telegram para ver os novos mostradores e apps Zepp OS, versões de teste e novidades assim que estiverem prontos.",
     kofiShort: "Apoiar", kofi: "Paga-me um café", seeApps: "Ver as apps",
     heroH: "Apps e mostradores para o seu Amazfit",
     heroP: "Faço apps e mostradores gratuitos para relógios Amazfit / Zepp OS nos meus tempos livres: ferramentas úteis, enciclopédias de bolso e mostradores para ecrãs quadrados e redondos.",
@@ -248,6 +263,7 @@ const T = {
     legal: "Programador independente, sem ligação à Zepp nem à Amazfit."
   },
   it: {
+    tg: "Canale Telegram", tgH: "Nuovi quadranti e app in anteprima", tgP: "Segui il canale Telegram per i nuovi quadranti e le app Zepp OS, le versioni di prova e le novità appena sono pronte.",
     kofiShort: "Sostieni", kofi: "Offrimi un caffè", seeApps: "Vedi le app",
     heroH: "App e quadranti per il tuo Amazfit",
     heroP: "Creo app e quadranti gratuiti per orologi Amazfit / Zepp OS nel tempo libero: strumenti utili, enciclopedie tascabili e quadranti per schermi quadrati e rotondi.",
@@ -270,6 +286,7 @@ const T = {
     legal: "Sviluppatore indipendente, non affiliato a Zepp o Amazfit."
   },
   de: {
+    tg: "Telegram-Kanal", tgH: "Neue Zifferblätter und Apps zuerst", tgP: "Folge dem Telegram-Kanal für neue Zifferblätter und Zepp-OS-Apps, Testversionen und Neuigkeiten, sobald sie fertig sind.",
     kofiShort: "Unterstützen", kofi: "Spendier mir einen Kaffee", seeApps: "Apps ansehen",
     heroH: "Apps und Zifferblätter für deine Amazfit",
     heroP: "In meiner Freizeit baue ich kostenlose Apps und Zifferblätter für Amazfit / Zepp OS-Uhren: nützliche Werkzeuge, Taschenlexika und Zifferblätter für eckige und runde Displays.",
